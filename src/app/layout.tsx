@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,6 +28,16 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <nav className="bg-white shadow-md p-4">
+          <div className="container mx-auto flex justify-between items-center">
+            <Link href="/" className="text-xl font-bold text-gray-900">Website</Link>
+            <div className="space-x-4">
+              <Link href="/" className="text-gray-700 hover:text-gray-900">Home</Link>
+              <Link href="/about" className="text-gray-700 hover:text-gray-900">About</Link>
+              <Link href="/contact" className="text-gray-700 hover:text-gray-900">Contact</Link>
+            </div>
+          </div>
+        </nav>
         {children}
       </body>
     </html>
